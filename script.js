@@ -851,45 +851,6 @@ if (isMobile) {
             el.click();
         });
     });
-    
-    // Mostrar dica de giroscópio
-    setTimeout(() => {
-        const hint = document.createElement('div');
-        hint.style.cssText = `
-            position: fixed;
-            bottom: 90px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255, 215, 0, 0.95);
-            padding: 12px 20px;
-            border-radius: 20px;
-            color: #000;
-            font-weight: bold;
-            font-size: 0.9rem;
-            z-index: 9999;
-            animation: fadeInOut 4s ease-in-out forwards;
-            text-align: center;
-            border: 2px solid #fff;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-        `;
-        hint.textContent = '📱 Incline seu celular!';
-        
-        const fadeAnim = document.createElement('style');
-        fadeAnim.textContent = `
-            @keyframes fadeInOut {
-                0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
-                20%, 80% { opacity: 1; transform: translateX(-50%) translateY(0); }
-                100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
-            }
-        `;
-        document.head.appendChild(fadeAnim);
-        document.body.appendChild(hint);
-        
-        setTimeout(() => {
-            hint.remove();
-            fadeAnim.remove();
-        }, 4000);
-    }, 2000);
 }
 
 // ============================
@@ -946,7 +907,7 @@ console.log(`%c🏆 Conquistas carregadas`, 'font-size: 14px; color: #ffd700;');
 // Detectar dispositivo
 if (isMobile) {
     console.log(`%c📱 Modo Mobile Ativado`, 'font-size: 14px; color: #4ecdc4; font-weight: bold;');
-    console.log(`%c🎮 Incline seu celular para ver o parallax!`, 'font-size: 12px; color: #4ecdc4;');
+    console.log(`%c🎮 Giroscópio disponível para parallax!`, 'font-size: 12px; color: #4ecdc4;');
 } else {
     console.log(`%c🖥️ Modo Desktop`, 'font-size: 14px; color: #4ecdc4;');
     console.log(`%c🖱️ Mova o mouse para ver o parallax!`, 'font-size: 12px; color: #4ecdc4;');
