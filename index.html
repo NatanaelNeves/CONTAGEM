@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sea of Thieves - Contagem Regressiva 🏴‍☠️</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏴‍☠️</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Canvas para partículas -->
+    <canvas id="particles"></canvas>
+    
+    <!-- Camadas de fundo com parallax -->
+    <div class="ocean-scene">
+        <!-- Lua -->
+        <div class="moon"></div>
+        <div class="moon-reflection"></div>
+        
+        <!-- Ondas em camadas -->
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+        
+        <!-- Navios piratas -->
+        <div class="ship ship-1" id="mainShip">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+                <!-- Casco -->
+                <path d="M20,60 L100,60 L110,50 L110,40 L10,40 L10,50 Z" fill="#2c1810" stroke="#000" stroke-width="2"/>
+                <!-- Vela -->
+                <rect x="45" y="10" width="30" height="35" fill="#f0e6d2" stroke="#000" stroke-width="1.5"/>
+                <line x1="60" y1="10" x2="60" y2="60" stroke="#4a3020" stroke-width="3"/>
+                <!-- Bandeira pirata -->
+                <rect x="58" y="5" width="15" height="8" fill="#1a1a1a"/>
+                <text x="60" y="12" font-size="8" fill="#fff">☠</text>
+            </svg>
+        </div>
+        
+        <div class="ship ship-2">
+            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20,60 L100,60 L110,50 L110,40 L10,40 L10,50 Z" fill="#2c1810" stroke="#000" stroke-width="2"/>
+                <rect x="45" y="10" width="30" height="35" fill="#f0e6d2" stroke="#000" stroke-width="1.5"/>
+                <line x1="60" y1="10" x2="60" y2="60" stroke="#4a3020" stroke-width="3"/>
+                <rect x="58" y="5" width="15" height="8" fill="#1a1a1a"/>
+                <text x="60" y="12" font-size="8" fill="#fff">☠</text>
+            </svg>
+        </div>
+    </div>
+    
+    <!-- Overlay de névoa -->
+    <div class="fog"></div>
+    
+    <!-- Container principal -->
+    <div class="container">
+        <!-- Contador -->
+        <div id="countdown" class="countdown-container">
+            <!-- Nome do Evento -->
+            <div class="event-banner">
+                <span class="banner-decoration">⚓</span>
+                A VIRADA DA MARÉ
+                <span class="banner-decoration">⚓</span>
+            </div>
+            
+            <h1 class="title">
+                <span class="skull">☠️</span>
+                Sea of Thieves
+                <span class="skull">☠️</span>
+            </h1>
+            
+            <!-- Frase dinâmica -->
+            <p id="dynamicPhrase" class="subtitle">A tripulação aguarda o virar da maré...</p>
+            
+            <div class="countdown">
+                <div class="time-unit">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">DIAS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">HORAS</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">MIN</div>
+                </div>
+                <div class="separator">:</div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">SEG</div>
+                </div>
+            </div>
+            
+            <!-- Cofre do Tesouro -->
+            <div class="treasure-chest">
+                <div class="chest-label">⚱️ Cofre da Capitã Samara</div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botão do Mapa -->
+            <button id="mapBtn" class="map-button">🗺️ Abrir Mapa do Tesouro</button>
+        </div>
+        
+        <!-- Sistema de Tripulação -->
+        <div class="crew-panel">
+            <div class="crew-header">👥 TRIPULAÇÃO ONLINE</div>
+            <div class="crew-members">
+                <div class="crew-member" data-status="awake">
+                    <span class="crew-status">🟢</span>
+                    <span class="crew-name">Capitão Natan</span>
+                    <span class="crew-state">acordado</span>
+                </div>
+                <div class="crew-member" data-status="guarding">
+                    <span class="crew-status">🟡</span>
+                    <span class="crew-name">Imediata Samara</span>
+                    <span class="crew-state">guardando o ouro</span>
+                </div>
+                <div class="crew-member" data-status="unstable">
+                    <span class="crew-status">🔴</span>
+                    <span class="crew-name">Tripulante Matheus</span>
+                    <span class="crew-state">caindo às vezes</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Conquistas -->
+        <div id="achievementsPanel" class="achievements-panel hidden">
+            <div class="achievement-header">🏆 CONQUISTAS DESBLOQUEADAS</div>
+            <div id="achievementsList" class="achievements-list"></div>
+        </div>
+        
+        <!-- Mensagem de liberação (oculta inicialmente) -->
+        <div id="celebration" class="celebration hidden">
+            <div class="celebration-content">
+                <h1 class="celebration-title">LIBEROU! 🏴‍☠️</h1>
+                <p class="celebration-message">O cartão da Samara virou! Bora comprar!</p>
+                <a href="https://store.steampowered.com/app/1172620/Sea_of_Thieves/" target="_blank" class="buy-button">
+                    ⚔️ COMPRAR NA STEAM ⚔️
+                </a>
+                <div class="anchor">⚓</div>
+            </div>
+        </div>
+        
+        <!-- Mensagem de Chegou Atrasado -->
+        <div id="lateArrival" class="late-arrival hidden">
+            <div class="late-content">
+                <div class="sun-rise">🌅</div>
+                <h1 class="late-title">Você chegou atrasado...</h1>
+                <p class="late-message">A tripulação já partiu para o Mar dos Ladrões</p>
+                <a href="https://store.steampowered.com/app/1172620/Sea_of_Thieves/" target="_blank" class="sail-button">
+                    ⛵ COMPRAR NA STEAM
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal do Mapa -->
+    <div id="mapModal" class="map-modal hidden">
+        <div class="map-container">
+            <button id="closeMapBtn" class="close-map">✖</button>
+            <div class="map-content">
+                <h2 class="map-title">🗺️ Mapa do Tesouro</h2>
+                <div class="treasure-map">
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fundo do mapa -->
+                        <rect width="400" height="300" fill="#f4e4c1"/>
+                        <rect width="400" height="300" fill="url(#mapTexture)" opacity="0.3"/>
+                        
+                        <!-- Textura -->
+                        <defs>
+                            <pattern id="mapTexture" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                                <circle cx="2" cy="2" r="1" fill="#c9a959" opacity="0.3"/>
+                            </pattern>
+                        </defs>
+                        
+                        <!-- Ilhas -->
+                        <path d="M50,150 Q60,140 70,145 T90,150 Q85,160 75,155 T50,150" fill="#8b7355" stroke="#5c4a37" stroke-width="2"/>
+                        <path d="M300,80 Q320,70 340,80 Q345,100 335,110 Q310,105 300,80" fill="#8b7355" stroke="#5c4a37" stroke-width="2"/>
+                        
+                        <!-- Ondas -->
+                        <path d="M20,200 Q30,195 40,200 T60,200" stroke="#4a90a4" stroke-width="1" fill="none" opacity="0.4"/>
+                        <path d="M100,250 Q110,245 120,250 T140,250" stroke="#4a90a4" stroke-width="1" fill="none" opacity="0.4"/>
+                        
+                        <!-- Rosa dos ventos -->
+                        <g transform="translate(350, 250)">
+                            <circle r="20" fill="none" stroke="#8b4513" stroke-width="2"/>
+                            <path d="M0,-20 L0,20 M-20,0 L20,0" stroke="#8b4513" stroke-width="2"/>
+                            <text x="0" y="-25" font-size="12" text-anchor="middle" fill="#8b4513">N</text>
+                        </g>
+                        
+                        <!-- X MARCA O LOCAL -->
+                        <g id="treasureX" transform="translate(200, 150)">
+                            <circle r="25" fill="#ff6b6b" opacity="0.3"/>
+                            <line x1="-15" y1="-15" x2="15" y2="15" stroke="#d63031" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="15" y1="-15" x2="-15" y2="15" stroke="#d63031" stroke-width="4" stroke-linecap="round"/>
+                            <text x="0" y="45" font-size="14" text-anchor="middle" fill="#d63031" font-weight="bold">Loja da Steam</text>
+                        </g>
+                    </svg>
+                </div>
+                <div id="mapBuyButton" class="map-buy-container hidden">
+                    <a href="https://store.steampowered.com/app/1172620/Sea_of_Thieves/" target="_blank" class="map-buy-btn">
+                        💰 COMPRAR AGORA
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fala do Capitão -->
+    <div id="captainSpeech" class="captain-speech hidden">
+        <div class="speech-bubble"></div>
+    </div>
+    
+    <!-- Controles de áudio -->
+    <div class="audio-controls">
+        <button id="muteBtn" class="mute-btn" title="Música ambiente">
+            🔊
+        </button>
+    </div>
+    
+    <!-- Áudio ambiente -->
+    <audio id="oceanAudio" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2393/2393-preview.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>

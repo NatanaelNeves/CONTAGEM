@@ -1,0 +1,1772 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    background: linear-gradient(180deg, 
+        #0a0e27 0%, 
+        #1a1f3a 30%, 
+        #0f1933 60%, 
+        #1e3a5f 100%
+    );
+    position: relative;
+}
+
+/* Canvas de partículas */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Cena do oceano */
+.ocean-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Lua */
+.moon {
+    position: absolute;
+    top: 10%;
+    right: 15%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 30% 30%, #fff9e6, #f5e6d3 40%, #d4c5b0);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 60px rgba(255, 255, 255, 0.5),
+        0 0 100px rgba(255, 255, 255, 0.3),
+        inset -10px -10px 20px rgba(0, 0, 0, 0.1);
+    animation: moonGlow 4s ease-in-out infinite;
+    z-index: 3;
+}
+
+.moon-reflection {
+    position: absolute;
+    bottom: 20%;
+    right: 15%;
+    width: 80px;
+    height: 200px;
+    background: linear-gradient(180deg, 
+        rgba(255, 249, 230, 0.3) 0%, 
+        rgba(255, 249, 230, 0.1) 50%, 
+        rgba(255, 249, 230, 0) 100%
+    );
+    filter: blur(20px);
+    animation: reflection 3s ease-in-out infinite;
+    z-index: 4;
+}
+
+@keyframes moonGlow {
+    0%, 100% { 
+        box-shadow: 
+            0 0 60px rgba(255, 255, 255, 0.5),
+            0 0 100px rgba(255, 255, 255, 0.3);
+    }
+    50% { 
+        box-shadow: 
+            0 0 80px rgba(255, 255, 255, 0.7),
+            0 0 120px rgba(255, 255, 255, 0.4);
+    }
+}
+
+@keyframes reflection {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.5; transform: scaleY(1.1); }
+}
+
+/* Ondas animadas */
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 150px;
+    background-repeat: repeat-x;
+    opacity: 0.4;
+}
+
+.wave-1 {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,10 600,50 T1200,50 L1200,120 L0,120 Z" fill="%23243447"/></svg>');
+    background-size: 1200px 120px;
+    animation: wave 25s linear infinite;
+    z-index: 8;
+    bottom: 0;
+    height: 120px;
+}
+
+.wave-2 {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,70 Q300,30 600,70 T1200,70 L1200,120 L0,120 Z" fill="%231a2838"/></svg>');
+    background-size: 1200px 120px;
+    animation: wave 20s linear infinite reverse;
+    z-index: 7;
+    bottom: -20px;
+    height: 140px;
+    opacity: 0.5;
+}
+
+.wave-3 {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,90 Q300,50 600,90 T1200,90 L1200,120 L0,120 Z" fill="%23111d2b"/></svg>');
+    background-size: 1200px 120px;
+    animation: wave 30s linear infinite;
+    z-index: 6;
+    bottom: -40px;
+    height: 160px;
+    opacity: 0.6;
+}
+
+@keyframes wave {
+    0% { background-position-x: 0; }
+    100% { background-position-x: 1200px; }
+}
+
+/* Navios piratas */
+.ship {
+    position: absolute;
+    width: 150px;
+    height: 100px;
+    z-index: 5;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+}
+
+.ship-1 {
+    top: 30%;
+    left: -150px;
+    animation: sailAcross 60s linear infinite, bobbing 4s ease-in-out infinite;
+}
+
+.ship-2 {
+    top: 45%;
+    right: -150px;
+    animation: sailAcrossReverse 80s linear infinite, bobbing 5s ease-in-out infinite 1s;
+    transform: scaleX(-1);
+}
+
+@keyframes sailAcross {
+    0% { left: -150px; }
+    100% { left: 100%; }
+}
+
+@keyframes sailAcrossReverse {
+    0% { right: -150px; }
+    100% { right: 100%; }
+}
+
+@keyframes bobbing {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(-2deg); }
+    50% { transform: translateY(0px) rotate(0deg); }
+    75% { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* Névoa */
+.fog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 50%, rgba(200, 220, 240, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 60%, rgba(200, 220, 240, 0.05) 0%, transparent 50%);
+    animation: fogMove 20s ease-in-out infinite;
+    z-index: 9;
+    pointer-events: none;
+}
+
+@keyframes fogMove {
+    0%, 100% { opacity: 0.3; transform: translateX(0); }
+    50% { opacity: 0.5; transform: translateX(30px); }
+}
+
+/* Container principal */
+.container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Contagem regressiva */
+.countdown-container {
+    text-align: center;
+    background: rgba(10, 20, 40, 0.7);
+    padding: 60px 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 215, 100, 0.3);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: floatContainer 6s ease-in-out infinite;
+}
+
+@keyframes floatContainer {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.title {
+    font-size: 3.5rem;
+    color: #ffd700;
+    text-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.8),
+        0 0 40px rgba(255, 215, 0, 0.4),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4), 2px 2px 4px rgba(0, 0, 0, 0.8); }
+    50% { text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 60px rgba(255, 215, 0, 0.6), 2px 2px 4px rgba(0, 0, 0, 0.8); }
+}
+
+.skull {
+    display: inline-block;
+    animation: skullBounce 1s ease-in-out infinite;
+}
+
+.skull:last-child {
+    animation-delay: 0.5s;
+}
+
+@keyframes skullBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: #b8d4e8;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-style: italic;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-value {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 
+        0 0 20px rgba(100, 200, 255, 0.8),
+        0 0 40px rgba(100, 200, 255, 0.4),
+        3px 3px 6px rgba(0, 0, 0, 0.8);
+    min-width: 120px;
+    background: linear-gradient(180deg, #8ec5fc 0%, #e0c3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: valueFlicker 3s ease-in-out infinite;
+}
+
+@keyframes valueFlicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; }
+}
+
+.time-label {
+    font-size: 1rem;
+    color: #ffd700;
+    margin-top: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.separator {
+    font-size: 4rem;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    animation: separatorPulse 1s ease-in-out infinite;
+}
+
+@keyframes separatorPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+/* Celebração */
+.celebration {
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.celebration.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.celebration.hidden {
+    display: none;
+}
+
+.celebration-content {
+    background: rgba(10, 20, 40, 0.8);
+    padding: 80px 60px;
+    border-radius: 30px;
+    backdrop-filter: blur(15px);
+    border: 3px solid #ffd700;
+    box-shadow: 
+        0 30px 80px rgba(255, 215, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    animation: celebrationPulse 2s ease-in-out infinite;
+}
+
+@keyframes celebrationPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 30px 80px rgba(255, 215, 0, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 30px 100px rgba(255, 215, 0, 0.6); }
+}
+
+.celebration-title {
+    font-size: 6rem;
+    color: #ffd700;
+    text-shadow: 
+        0 0 30px rgba(255, 215, 0, 1),
+        0 0 60px rgba(255, 215, 0, 0.6),
+        4px 4px 8px rgba(0, 0, 0, 0.8);
+    margin-bottom: 30px;
+    font-weight: bold;
+    animation: celebrationGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes celebrationGlow {
+    0%, 100% { 
+        text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 60px rgba(255, 215, 0, 0.6), 4px 4px 8px rgba(0, 0, 0, 0.8);
+    }
+    50% { 
+        text-shadow: 0 0 50px rgba(255, 215, 0, 1), 0 0 100px rgba(255, 215, 0, 0.8), 4px 4px 8px rgba(0, 0, 0, 0.8);
+    }
+}
+
+.celebration-message {
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+.anchor {
+    font-size: 8rem;
+    animation: anchorDrop 2s ease-out infinite;
+}
+
+@keyframes anchorDrop {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+    50% { transform: translateY(0) rotate(10deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+
+/* Controles de áudio */
+.audio-controls {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 100;
+}
+
+.mute-btn {
+    background: rgba(10, 20, 40, 0.8);
+    border: 2px solid rgba(255, 215, 100, 0.5);
+    color: #ffd700;
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.mute-btn:hover {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: #ffd700;
+    transform: scale(1.1);
+}
+
+.mute-btn.muted {
+    opacity: 0.5;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .time-value {
+        font-size: 3rem;
+        min-width: 80px;
+    }
+    
+    .time-label {
+        font-size: 0.8rem;
+    }
+    
+    .separator {
+        font-size: 2.5rem;
+    }
+    
+    .countdown {
+        gap: 10px;
+    }
+    
+    .countdown-container {
+        padding: 30px 20px;
+    }
+    
+    .celebration-title {
+        font-size: 3rem;
+    }
+    
+    .celebration-message {
+        font-size: 1.5rem;
+    }
+    
+    .anchor {
+        font-size: 4rem;
+    }
+    
+    .moon {
+        width: 80px;
+        height: 80px;
+        top: 5%;
+        right: 5%;
+    }
+    
+    .ship {
+        width: 100px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .time-value {
+        font-size: 2.5rem;
+        min-width: 60px;
+    }
+    
+    .separator {
+        font-size: 2rem;
+    }
+    
+    .celebration-content {
+        padding: 40px 30px;
+    }
+}
+
+/* Efeito de confetes quando liberar */
+@keyframes confetti-fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #ffd700;
+    top: -10px;
+    z-index: 999;
+    animation: confetti-fall 3s linear forwards;
+}
+
+/* ========================================
+   NOVAS FEATURES - EVENTO HISTÓRICO
+   ======================================== */
+
+/* Banner do Evento */
+.event-banner {
+    font-size: 1.8rem;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6),
+                 2px 2px 4px rgba(0, 0, 0, 0.8);
+    animation: bannerPulse 3s ease-in-out infinite;
+}
+
+.banner-decoration {
+    display: inline-block;
+    animation: decorationSpin 4s linear infinite;
+    margin: 0 15px;
+}
+
+@keyframes bannerPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes decorationSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Frase Dinâmica */
+#dynamicPhrase {
+    font-size: 1.4rem;
+    color: #b8d4e8;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-style: italic;
+    animation: phraseGlow 2s ease-in-out infinite;
+    min-height: 30px;
+}
+
+@keyframes phraseGlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Cofre do Tesouro */
+.treasure-chest {
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(139, 69, 19, 0.3);
+    border: 2px solid #8b4513;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.chest-label {
+    font-size: 1.2rem;
+    color: #ffd700;
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #ffd700;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+    background-size: 200% 100%;
+    animation: progressShine 2s linear infinite;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.5s ease-out;
+    width: 0%;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.progress-text {
+    font-size: 0.9rem;
+    color: #000;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes progressShine {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
+/* Efeito de explosão do cofre */
+@keyframes chestExplode {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.3) rotate(10deg); }
+    100% { transform: scale(1.5) rotate(0deg); opacity: 0; }
+}
+
+.treasure-chest.explode {
+    animation: chestExplode 1s ease-out forwards;
+}
+
+/* Botão do Mapa */
+.map-button {
+    margin-top: 30px;
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    border: 3px solid #ffd700;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.map-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+    background: linear-gradient(135deg, #a0522d 0%, #cd853f 100%);
+}
+
+.map-button:active {
+    transform: translateY(0);
+}
+
+/* Painel de Tripulação */
+.crew-panel {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(10, 20, 40, 0.8);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 215, 100, 0.4);
+    backdrop-filter: blur(10px);
+    z-index: 50;
+    min-width: 250px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.crew-header {
+    font-size: 1rem;
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    border-bottom: 2px solid rgba(255, 215, 100, 0.3);
+    padding-bottom: 10px;
+}
+
+.crew-members {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.crew-member {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.crew-member:hover {
+    background: rgba(255, 215, 0, 0.1);
+    transform: translateX(5px);
+}
+
+.crew-status {
+    font-size: 1rem;
+    animation: statusBlink 2s ease-in-out infinite;
+}
+
+.crew-member[data-status="unstable"] .crew-status {
+    animation: unstableBlink 1s ease-in-out infinite;
+}
+
+@keyframes statusBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes unstableBlink {
+    0%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+.crew-name {
+    font-size: 0.95rem;
+    color: #fff;
+    font-weight: 600;
+    flex: 1;
+}
+
+.crew-state {
+    font-size: 0.8rem;
+    color: #b8d4e8;
+    font-style: italic;
+}
+
+/* Painel de Conquistas */
+.achievements-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(10, 20, 40, 0.9);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #ffd700;
+    backdrop-filter: blur(10px);
+    z-index: 50;
+    min-width: 300px;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+    transition: all 0.5s ease;
+}
+
+.achievements-panel.hidden {
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+}
+
+.achievement-header {
+    font-size: 1.1rem;
+    color: #ffd700;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 8px;
+    animation: achievementPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes achievementPop {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.achievement-icon {
+    font-size: 2rem;
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-name {
+    font-size: 0.95rem;
+    color: #ffd700;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.achievement-desc {
+    font-size: 0.8rem;
+    color: #b8d4e8;
+}
+
+/* Modal do Mapa */
+.map-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s ease;
+}
+
+.map-modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.map-container {
+    background: #f4e4c1;
+    padding: 30px;
+    border-radius: 20px;
+    border: 5px solid #8b4513;
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    animation: mapUnfold 0.5s ease-out;
+}
+
+@keyframes mapUnfold {
+    0% { transform: scale(0.5) rotateX(90deg); opacity: 0; }
+    100% { transform: scale(1) rotateX(0deg); opacity: 1; }
+}
+
+.close-map {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #d63031;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.close-map:hover {
+    background: #ff6b6b;
+    transform: rotate(90deg);
+}
+
+.map-title {
+    text-align: center;
+    color: #8b4513;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.treasure-map {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.treasure-map svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+}
+
+#treasureX {
+    animation: treasureMarker 2s ease-in-out infinite;
+}
+
+@keyframes treasureMarker {
+    0%, 100% { transform: translate(200px, 150px) scale(1); }
+    50% { transform: translate(200px, 150px) scale(1.2); }
+}
+
+.map-buy-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.map-buy-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 10px;
+    border: 3px solid #ffd700;
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.map-buy-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+}
+
+/* Fala do Capitão */
+.captain-speech {
+    position: fixed;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    animation: speechAppear 0.3s ease-out;
+}
+
+.captain-speech.hidden {
+    display: none;
+}
+
+@keyframes speechAppear {
+    0% { transform: translateX(-50%) translateY(20px) scale(0.8); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+
+.speech-bubble {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px 30px;
+    border-radius: 20px;
+    border: 3px solid #8b4513;
+    color: #2c1810;
+    font-size: 1.2rem;
+    font-weight: 600;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 20px solid rgba(255, 255, 255, 0.95);
+}
+
+/* Mensagem de Chegou Atrasado */
+.late-arrival {
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1s ease;
+}
+
+.late-arrival.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.late-arrival.hidden {
+    display: none;
+}
+
+.late-content {
+    background: rgba(255, 250, 240, 0.95);
+    padding: 60px 40px;
+    border-radius: 20px;
+    border: 3px solid #ffa500;
+    box-shadow: 0 30px 80px rgba(255, 165, 0, 0.5);
+}
+
+.sun-rise {
+    font-size: 8rem;
+    margin-bottom: 20px;
+    animation: sunRise 3s ease-out;
+}
+
+@keyframes sunRise {
+    0% { transform: translateY(100px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.late-title {
+    font-size: 3rem;
+    color: #d63031;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.late-message {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.sail-button, .buy-button {
+    display: inline-block;
+    padding: 20px 50px;
+    background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 15px;
+    border: 3px solid #ffd700;
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-top: 20px;
+}
+
+.buy-button {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+}
+
+.sail-button:hover, .buy-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Navio Interativo */
+#mainShip {
+    cursor: pointer;
+    transition: filter 0.3s ease;
+}
+
+#mainShip:hover {
+    filter: brightness(1.2) drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+/* Efeitos de clima dinâmico */
+@keyframes windyWaves {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(1200px); }
+}
+
+.stormy .wave-1 {
+    animation: windyWaves 15s linear infinite !important;
+}
+
+.stormy .wave-2 {
+    animation: windyWaves 12s linear infinite reverse !important;
+}
+
+.stormy .wave-3 {
+    animation: windyWaves 18s linear infinite !important;
+}
+
+/* Flash de relâmpago */
+.lightning-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 9999;
+    pointer-events: none;
+    animation: lightning 0.3s ease-out;
+}
+
+@keyframes lightning {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* Amanhecer (quando libera) */
+.dawn {
+    background: linear-gradient(180deg, 
+        #ff9a56 0%, 
+        #ffd39e 30%, 
+        #87ceeb 60%, 
+        #4a90e4 100%
+    ) !important;
+    transition: background 3s ease;
+}
+
+/* ========================================
+   MOBILE FIRST - OTIMIZAÇÃO COMPLETA
+   ======================================== */
+
+/* Base mobile (< 768px) */
+@media (max-width: 768px) {
+    /* Contador principal - mais espaço e centralizado */
+    .countdown-container {
+        padding: 40px 20px 30px;
+        margin: 0 10px;
+        margin-top: 5vh;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .event-banner {
+        font-size: 1rem;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+    
+    .banner-decoration {
+        margin: 0 8px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+    
+    .countdown {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .time-value {
+        font-size: 3rem;
+        min-width: 70px;
+    }
+    
+    .time-label {
+        font-size: 0.8rem;
+    }
+    
+    .separator {
+        font-size: 2.5rem;
+    }
+    
+    /* Cofre */
+    .treasure-chest {
+        margin-top: 25px;
+        padding: 15px;
+    }
+    
+    .chest-label {
+        font-size: 1rem;
+    }
+    
+    .progress-bar {
+        height: 25px;
+    }
+    
+    .progress-text {
+        font-size: 0.8rem;
+    }
+    
+    /* Botão do mapa */
+    .map-button {
+        font-size: 1rem;
+        padding: 12px 30px;
+        margin-top: 20px;
+    }
+    
+    /* Modal do mapa */
+    .map-container {
+        max-width: 95%;
+        padding: 20px;
+    }
+    
+    .map-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+    
+    .close-map {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+    
+    /* Celebração */
+    .celebration-content {
+        padding: 40px 30px;
+    }
+    
+    .celebration-title {
+        font-size: 3rem;
+    }
+    
+    .celebration-message {
+        font-size: 1.3rem;
+    }
+    
+    .buy-button, .sail-button {
+        font-size: 1.1rem;
+        padding: 15px 35px;
+    }
+    
+    .anchor {
+        font-size: 5rem;
+    }
+    
+    /* Atrasado */
+    .late-title {
+        font-size: 2rem;
+    }
+    
+    .late-message {
+        font-size: 1.2rem;
+    }
+    
+    .sun-rise {
+        font-size: 5rem;
+    }
+    
+    /* Fala do capitão */
+    .captain-speech {
+        bottom: 150px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .speech-bubble {
+        font-size: 1rem;
+        padding: 15px 20px;
+        max-width: 280px;
+    }
+    
+    /* Botão de áudio */
+    .audio-controls {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .mute-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+/* Mobile pequeno (< 480px) */
+@media (max-width: 480px) {
+    /* Painéis - scroll horizontal se necessário */
+    .crew-panel, .achievements-panel {
+        max-width: calc(100% - 20px);
+        font-size: 0.7rem;
+    }
+    
+    .crew-panel {
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+        max-width: 90%;
+        bottom: 5px;
+    }
+    
+    .achievements-panel {
+        top: auto;
+        bottom: 5px;
+        right: 5px;
+        left: auto;
+        max-width: 45%;
+    }
+    
+    .achievements-list {
+        max-height: 120px;
+    }
+    
+    /* Contador principal - ajustar espaçamento */
+    .countdown-container {
+        padding: 25px 15px 20px;
+        margin-top: 2vh;
+        max-height: 85vh;
+    }
+    
+    /* Contador ultra compacto */
+    .event-banner {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .skull {
+        font-size: 1.2rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .time-value {
+        font-size: 2.5rem;
+        min-width: 60px;
+    }
+    
+    .time-label {
+        font-size: 0.7rem;
+    }
+    
+    .separator {
+        font-size: 2rem;
+    }
+    
+    /* Cofre compacto */
+    .chest-label {
+        font-size: 0.9rem;
+    }
+    
+    .progress-bar {
+        height: 20px;
+    }
+    
+    /* Botões maiores para touch */
+    .map-button {
+        font-size: 0.9rem;
+        padding: 15px 25px;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .buy-button, .sail-button {
+        font-size: 1rem;
+        padding: 18px 30px;
+        width: 90%;
+        max-width: 350px;
+    }
+    
+    /* Celebração compacta */
+    .celebration-title {
+        font-size: 2rem;
+    }
+    
+    .celebration-message {
+        font-size: 1.1rem;
+    }
+    
+    .anchor {
+        font-size: 4rem;
+    }
+    
+    /* Navios menores */
+    .ship {
+        width: 80px;
+        height: 60px;
+    }
+    
+    .moon {
+        width: 60px;
+        height: 60px;
+        top: 5%;
+        right: 5%;
+    }
+    
+    /* Fala do capitão */
+    .speech-bubble {
+        font-size: 0.9rem;
+        padding: 12px 18px;
+        max-width: 250px;
+    }
+}
+
+/* Mobile extra pequeno (< 360px) */
+@media (max-width: 360px) {
+    .countdown-container {
+        padding: 25px 12px 20px;
+        margin-top: 2vh;
+    }
+    
+    .title {
+        font-size: 1.3rem;
+    }
+    
+    .time-value {
+        font-size: 2rem;
+        min-width: 50px;
+    }
+    
+    .separator {
+        font-size: 1.5rem;
+        margin: 0 5px;
+    }
+    
+    .celebration-title {
+        font-size: 1.8rem;
+    }
+    
+    .buy-button, .sail-button {
+        font-size: 0.9rem;
+        padding: 15px 25px;
+    }
+}
+
+/* Touch optimization - áreas de toque maiores */
+@media (hover: none) and (pointer: coarse) {
+    .map-button,
+    .buy-button,
+    .sail-button,
+    .mute-btn,
+    .close-map {
+        min-height: 48px;
+        min-width: 48px;
+    }
+    
+    .crew-member,
+    .achievement-item {
+        min-height: 44px;
+    }
+    
+    #mainShip {
+        min-width: 100px;
+        min-height: 80px;
+    }
+    
+    /* Feedback visual em touch */
+    .map-button:active,
+    .buy-button:active,
+    .sail-button:active,
+    .map-buy-btn:active {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    
+    .mute-btn:active {
+        transform: scale(0.9);
+    }
+    
+    #mainShip:active {
+        filter: brightness(1.5) drop-shadow(0 0 30px rgba(255, 215, 0, 1));
+    }
+}
+
+/* Portrait mobile - otimização para celular em pé */
+@media (max-width: 768px) and (orientation: portrait) {
+    body {
+        overflow-y: auto;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .container {
+        min-height: auto;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    /* Painéis - empilhados verticalmente */
+    .crew-panel {
+        position: static !important;
+        transform: none !important;
+        margin: 10px auto !important;
+        max-width: 95% !important;
+        width: 95% !important;
+        padding: 12px !important;
+        font-size: 0.8rem !important;
+        order: 2;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+    }
+    
+    .crew-header {
+        font-size: 0.85rem;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+    
+    .crew-member {
+        padding: 6px;
+        gap: 8px;
+    }
+    
+    .crew-name {
+        font-size: 0.85rem;
+    }
+    
+    .crew-state {
+        font-size: 0.75rem;
+    }
+    
+    .achievements-panel {
+        position: static !important;
+        transform: none !important;
+        margin: 10px auto !important;
+        max-width: 95% !important;
+        width: 95% !important;
+        padding: 12px !important;
+        font-size: 0.8rem !important;
+        order: 3;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+    }
+    
+    .achievement-header {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+    
+    .achievements-list {
+        max-height: 200px;
+    }
+    
+    .achievement-item {
+        padding: 8px;
+        gap: 8px;
+    }
+    
+    .achievement-icon {
+        font-size: 1.5rem;
+    }
+    
+    .achievement-name {
+        font-size: 0.85rem;
+    }
+    
+    .achievement-desc {
+        font-size: 0.75rem;
+    }
+    
+    .countdown-container {
+        position: static !important;
+        margin: 20px auto !important;
+        max-height: none !important;
+        padding: 30px 20px !important;
+        order: 1;
+        width: 95%;
+        max-width: 95%;
+    }
+    
+    /* Desabilitar animação float em portrait */
+    .countdown-container {
+        animation: none;
+    }
+}
+
+/* Landscape mobile - otimização para celular deitado */
+@media (max-width: 926px) and (orientation: landscape) {
+    .crew-panel {
+        position: fixed !important;
+        top: 5px;
+        left: 5px;
+        bottom: auto;
+        right: auto;
+        padding: 8px;
+        font-size: 0.65rem;
+        max-height: 45vh;
+        overflow-y: auto;
+        max-width: 28%;
+    }
+    
+    .achievements-panel {
+        position: fixed !important;
+        top: 5px;
+        right: 5px;
+        bottom: auto;
+        left: auto;
+        padding: 8px;
+        font-size: 0.65rem;
+        max-height: 45vh;
+        overflow-y: auto;
+        max-width: 30%;
+    }
+    
+    .countdown-container {
+        padding: 15px 10px;
+        max-height: 95vh;
+        overflow-y: auto;
+    }
+    
+    .event-banner {
+        font-size: 0.8rem;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+    }
+    
+    .title {
+        font-size: 1.3rem;
+    }
+    
+    .subtitle {
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+    }
+    
+    .countdown {
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .time-value {
+        font-size: 1.8rem;
+        min-width: 45px;
+    }
+    
+    .time-label {
+        font-size: 0.65rem;
+    }
+    
+    .separator {
+        font-size: 1.3rem;
+        margin: 0 2px;
+    }
+    
+    .treasure-chest {
+        margin-top: 12px;
+        padding: 8px;
+    }
+    
+    .chest-label {
+        font-size: 0.85rem;
+    }
+    
+    .map-button {
+        margin-top: 12px;
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+    
+    /* Navios menores em landscape */
+    .ship {
+        width: 70px;
+        height: 50px;
+    }
+    
+    .moon {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Landscape muito estreito (altura < 400px) - como iPhone SE deitado */
+@media (max-height: 400px) and (orientation: landscape) {
+    .crew-panel, .achievements-panel {
+        font-size: 0.6rem;
+        padding: 6px;
+        max-height: 40vh;
+    }
+    
+    .countdown-container {
+        padding: 10px;
+    }
+    
+    .event-banner {
+        font-size: 0.7rem;
+        margin-bottom: 3px;
+    }
+    
+    .title {
+        font-size: 1.1rem;
+    }
+    
+    .subtitle {
+        font-size: 0.7rem;
+        margin-bottom: 8px;
+    }
+    
+    .time-value {
+        font-size: 1.5rem;
+        min-width: 40px;
+    }
+    
+    .time-label {
+        font-size: 0.6rem;
+    }
+    
+    .separator {
+        font-size: 1.2rem;
+        margin: 0 1px;
+    }
+    
+    .treasure-chest {
+        margin-top: 8px;
+        padding: 6px;
+    }
+    
+    .chest-label {
+        font-size: 0.75rem;
+    }
+    
+    .progress-bar {
+        height: 20px;
+    }
+    
+    .map-button {
+        margin-top: 8px;
+        padding: 8px 15px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Remover hover effects em mobile */
+@media (hover: none) {
+    .crew-member:hover,
+    .achievement-item:hover {
+        transform: none;
+        background: rgba(0, 0, 0, 0.3);
+    }
+    
+    .map-button:hover,
+    .mute-btn:hover {
+        transform: none;
+    }
+    
+    #mainShip:hover {
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+    }
+}
+
+/* Otimização de performance para mobile */
+@media (max-width: 768px) {
+    /* Reduzir partículas em mobile */
+    #particles {
+        opacity: 0.5;
+    }
+    
+    /* Simplificar animações */
+    .wave-1 {
+        animation: wave 30s linear infinite;
+    }
+    
+    .wave-2 {
+        animation: wave 25s linear infinite reverse;
+    }
+    
+    .wave-3 {
+        animation: wave 35s linear infinite;
+    }
+    
+    /* Reduzir blur para performance */
+    .countdown-container,
+    .crew-panel,
+    .achievements-panel {
+        backdrop-filter: blur(5px);
+    }
+}

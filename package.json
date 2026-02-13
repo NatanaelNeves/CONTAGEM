@@ -1,0 +1,27 @@
+{
+  "name": "sea-of-thieves-virada-da-mare",
+  "version": "2.0.0",
+  "description": "🏴‍☠️ Experiência imersiva épica de contagem regressiva - A Virada da Maré",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000 -o"
+  },
+  "keywords": [
+    "countdown",
+    "sea-of-thieves",
+    "pirate",
+    "interactive",
+    "vanilla-js",
+    "canvas",
+    "web-audio"
+  ],
+  "author": "Capitão Natan, Imediata Samara, Matheus",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SEU_USUARIO/sea-of-thieves-countdown.git"
+  },
+  "homepage": "https://github.com/SEU_USUARIO/sea-of-thieves-countdown#readme"
+}
